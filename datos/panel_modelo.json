@@ -1,0 +1,152 @@
+{
+ "n": 122,
+ "positivos": 29,
+ "predictores": 7,
+ "modelo": "SVM (kernel RBF)",
+ "validacion": "Validación cruzada anidada 5 pliegues × 5 repeticiones, IC 95 % por bootstrap",
+ "umbral_alto": 0.459,
+ "umbral_bajo": 0.379,
+ "metricas_svm": {
+  "AUC-ROC": [
+   0.755,
+   0.66,
+   0.847
+  ],
+  "Sensibilidad": [
+   0.697,
+   0.559,
+   0.83
+  ],
+  "Especificidad": [
+   0.647,
+   0.562,
+   0.726
+  ],
+  "VPP (precisión)": [
+   0.382,
+   0.261,
+   0.507
+  ],
+  "VPN": [
+   0.873,
+   0.804,
+   0.94
+  ]
+ },
+ "metricas_solo_bsq": {
+  "AUC-ROC": [
+   0.832,
+   0.752,
+   0.9
+  ],
+  "Sensibilidad": [
+   0.786,
+   0.642,
+   0.915
+  ],
+  "Especificidad": [
+   0.654,
+   0.556,
+   0.741
+  ],
+  "VPP (precisión)": [
+   0.415,
+   0.288,
+   0.539
+  ],
+  "VPN": [
+   0.908,
+   0.839,
+   0.965
+  ]
+ },
+ "distribucion_bandas": {
+  "baja": {
+   "n": 54,
+   "positivos": 4
+  },
+  "intermedia": {
+   "n": 14,
+   "positivos": 2
+  },
+  "alta": {
+   "n": 54,
+   "positivos": 23
+  }
+ },
+ "division": {
+  "total": [
+   122,
+   29
+  ],
+  "entrenamiento": [
+   77,
+   18
+  ],
+  "validacion": [
+   20,
+   5
+  ],
+  "prueba": [
+   25,
+   6
+  ],
+  "desarrollo": [
+   97,
+   23
+  ],
+  "semilla": 42,
+  "validacion_svm": {
+   "AUC-ROC": 0.853,
+   "Sensibilidad": 1.0,
+   "Especificidad": 0.533,
+   "VPP (precisión)": 0.417,
+   "VPN": 1.0
+  },
+  "prueba_svm": {
+   "AUC-ROC": 0.526,
+   "Sensibilidad": 0.5,
+   "Especificidad": 0.526,
+   "VPP (precisión)": 0.25,
+   "VPN": 0.769
+  },
+  "prueba_auc_ic": [
+   0.19,
+   0.86
+  ],
+  "umbral": 0.419,
+  "repeticiones": {
+   "n": 100,
+   "mediana": 0.78,
+   "p2_5": 0.56,
+   "p97_5": 0.95
+  }
+ },
+ "por_anio": {
+  "1": {
+   "baja": 5,
+   "intermedia": 7,
+   "alta": 12
+  },
+  "2": {
+   "baja": 17,
+   "intermedia": 0,
+   "alta": 15
+  },
+  "3": {
+   "baja": 4,
+   "intermedia": 2,
+   "alta": 7
+  },
+  "4": {
+   "baja": 8,
+   "intermedia": 1,
+   "alta": 7
+  },
+  "5": {
+   "baja": 20,
+   "intermedia": 4,
+   "alta": 13
+  }
+ }
+}

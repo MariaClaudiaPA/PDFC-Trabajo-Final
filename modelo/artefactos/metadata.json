@@ -1,0 +1,8 @@
+{
+  "version": "1.0.0",
+  "n_entrenamiento": 122,
+  "artefactos_sha256": {
+    "modelo_final.joblib": "59ed3cb7f859a15262b0339f6caa26d96d6adaa2a1da1676495a7d1578dad68b",
+    "modelo_division_97.joblib": "225432f84362a29a72ea197d7adf3e638cdcf293369f6224e35bf221f7e84c09"
+  }
+}

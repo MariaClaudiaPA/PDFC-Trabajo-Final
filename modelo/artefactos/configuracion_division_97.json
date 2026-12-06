@@ -1,0 +1,42 @@
+{
+  "mejor_modelo": "SVM",
+  "hiperparametros_finales": {
+    "clf__C": "1",
+    "clf__gamma": "0.01"
+  },
+  "umbral_alto": 0.4187132686605796,
+  "umbral_bajo": 0.4187132686605796,
+  "predictores": [
+    "bsq_total",
+    "dass_D",
+    "dass_A",
+    "dass_S",
+    "anio",
+    "imc",
+    "sexo"
+  ],
+  "division": {
+    "total": [
+      122,
+      29
+    ],
+    "entrenamiento": [
+      77,
+      18
+    ],
+    "validacion": [
+      20,
+      5
+    ],
+    "desarrollo": [
+      97,
+      23
+    ],
+    "prueba": [
+      25,
+      6
+    ]
+  },
+  "semilla": 42,
+  "desbalance": "smote"
+}

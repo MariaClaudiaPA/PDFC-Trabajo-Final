@@ -1,0 +1,24 @@
+{
+  "mejor_modelo": "SVM",
+  "hiperparametros_finales": {
+    "clf__C": "1",
+    "clf__gamma": "0.01"
+  },
+  "umbral_alto_youden": 0.4580037940280468,
+  "umbral_bajo_sens90": 0.393966003014839,
+  "predictores": [
+    "bsq_total",
+    "dass_D",
+    "dass_A",
+    "dass_S",
+    "anio",
+    "imc",
+    "sexo"
+  ],
+  "n": 122,
+  "positivos": 29,
+  "semilla": 42,
+  "desbalance": "smote",
+  "repeticiones": 5,
+  "python": "3.13.16"
+}
