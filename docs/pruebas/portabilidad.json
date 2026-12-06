@@ -1,0 +1,36 @@
+{
+ "escritorio 1366x768": {
+  "inicio": {
+   "scrollWidth": 1366,
+   "innerWidth": 1366,
+   "sin_scroll_horizontal": true
+  },
+  "consentimiento": {
+   "scrollWidth": 1366,
+   "innerWidth": 1366,
+   "sin_scroll_horizontal": true
+  },
+  "respuestas": {
+   "scrollWidth": 1366,
+   "innerWidth": 1366,
+   "sin_scroll_horizontal": true
+  }
+ },
+ "móvil 390x844": {
+  "inicio": {
+   "scrollWidth": 390,
+   "innerWidth": 390,
+   "sin_scroll_horizontal": true
+  },
+  "consentimiento": {
+   "scrollWidth": 390,
+   "innerWidth": 390,
+   "sin_scroll_horizontal": true
+  },
+  "respuestas": {
+   "scrollWidth": 390,
+   "innerWidth": 390,
+   "sin_scroll_horizontal": true
+  }
+ }
+}

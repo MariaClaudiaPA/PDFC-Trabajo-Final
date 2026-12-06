@@ -1,0 +1,26 @@
+{
+ "1x30": {
+  "hilos": 1,
+  "llamadas": 30,
+  "total_s": 0.8,
+  "promedio_s": 0.026,
+  "p95_s": 0.2,
+  "max_s": 0.428
+ },
+ "5x10": {
+  "hilos": 5,
+  "llamadas": 50,
+  "total_s": 1.1,
+  "promedio_s": 0.105,
+  "p95_s": 0.553,
+  "max_s": 0.571
+ },
+ "10x10": {
+  "hilos": 10,
+  "llamadas": 100,
+  "total_s": 1.8,
+  "promedio_s": 0.177,
+  "p95_s": 0.765,
+  "max_s": 0.835
+ }
+}

@@ -1,0 +1,6 @@
+pytest-cov>=5
+ruff>=0.6
+bandit>=1.7
+radon>=6
+pip-audit>=2.7
+playwright>=1.45

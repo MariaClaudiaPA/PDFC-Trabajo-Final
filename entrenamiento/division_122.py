@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 division_122.py - Division entrenamiento / validacion / prueba con los 122 casos reales,
 usando las funciones del software del proyecto (03_modelo.py, utils_modelo.py).
@@ -9,6 +8,7 @@ Esquema (igual al de la Tabla 87 del informe, aplicado a n = 122):
   desarrollo 80/20 estratificado -> entrenamiento (77) y validacion (20)
 Uso: python3 -I division_122.py CARPETA_PROYECTO CSV_BASE CARPETA_SALIDA
 """
+
 import importlib.util
 import json
 import sys
@@ -37,8 +37,10 @@ X, y = d[feats].copy(), d["eat_positivo"].values.astype(int)
 idx = np.arange(len(y))
 dev, te = train_test_split(idx, test_size=0.2, stratify=y, random_state=SEED)
 tr, va = train_test_split(dev, test_size=0.2, stratify=y[dev], random_state=SEED)
-resumen = {n: (len(i), int(y[i].sum())) for n, i in
-           [("total", idx), ("entrenamiento", tr), ("validacion", va), ("desarrollo", dev), ("prueba", te)]}
+resumen = {
+    n: (len(i), int(y[i].sum()))
+    for n, i in [("total", idx), ("entrenamiento", tr), ("validacion", va), ("desarrollo", dev), ("prueba", te)]
+}
 print("Division (casos, positivos):", resumen)
 
 MODELOS = ["LR", "RF", "XGB", "SVM"]
@@ -93,34 +95,83 @@ met["AUC_IC95_inf"], met["AUC_IC95_sup"] = lo, hi
 filas.append(dict(conjunto="prueba", modelo="BSQ>=111 (corte fijo)", **met))
 res = pd.DataFrame(filas)
 res.to_csv(out / "resultados_division.csv", index=False)
-cols_show = ["conjunto", "modelo", "AUC-ROC", "Sensibilidad", "Especificidad", "VPP (precisión)", "VPN", "F1", "Exactitud", "umbral"]
+cols_show = [
+    "conjunto",
+    "modelo",
+    "AUC-ROC",
+    "Sensibilidad",
+    "Especificidad",
+    "VPP (precisión)",
+    "VPN",
+    "F1",
+    "Exactitud",
+    "umbral",
+]
 print(res[cols_show].round(3).to_string(index=False))
-print(res[res.conjunto == "prueba"][["modelo", "AUC-ROC", "AUC_IC95_inf", "AUC_IC95_sup"]].round(3).to_string(index=False))
+print(
+    res[res.conjunto == "prueba"][["modelo", "AUC-ROC", "AUC_IC95_inf", "AUC_IC95_sup"]].round(3).to_string(index=False)
+)
 
 # --- Modelo final del prototipo: SVM (definido en el diseno) ajustado con desarrollo (97)
 nombre = "SVM"
-gs = m.GridSearchCV(m.armar(nombre, feats, "smote"), m.GRIDS[nombre], cv=StratifiedKFold(5, shuffle=True, random_state=SEED),
-                    scoring="roc_auc").fit(X.iloc[dev], y[dev])
+gs = m.GridSearchCV(
+    m.armar(nombre, feats, "smote"),
+    m.GRIDS[nombre],
+    cv=StratifiedKFold(5, shuffle=True, random_state=SEED),
+    scoring="roc_auc",
+).fit(X.iloc[dev], y[dev])
 final = gs.best_estimator_
-tun = m.TunedThresholdClassifierCV(m.GridSearchCV(m.armar(nombre, feats, "smote"), m.GRIDS[nombre], cv=m.cv_interna(), scoring="roc_auc"),
-                                   scoring="balanced_accuracy", cv=m.cv_interna(), refit=True).fit(X.iloc[dev], y[dev])
+tun = m.TunedThresholdClassifierCV(
+    m.GridSearchCV(m.armar(nombre, feats, "smote"), m.GRIDS[nombre], cv=m.cv_interna(), scoring="roc_auc"),
+    scoring="balanced_accuracy",
+    cv=m.cv_interna(),
+    refit=True,
+).fit(X.iloc[dev], y[dev])
 t_alto = float(tun.best_threshold_)
-pm = cross_val_predict(clone(final), X.iloc[dev], y[dev], cv=StratifiedKFold(5, shuffle=True, random_state=SEED),
-                       method="predict_proba")[:, 1]
+pm = cross_val_predict(
+    clone(final), X.iloc[dev], y[dev], cv=StratifiedKFold(5, shuffle=True, random_state=SEED), method="predict_proba"
+)[:, 1]
 orden = np.sort(np.unique(pm))
 t_bajo = float(max([t for t in orden if ((pm >= t) & (y[dev] == 1)).sum() / y[dev].sum() >= 0.90] or [0.0]))
 t_bajo = min(t_bajo, t_alto)
 import shap
+
 Xs = final.named_steps["sc"].transform(pd.DataFrame(final.named_steps["imp"].transform(X.iloc[dev]), columns=feats))
 fondo = np.asarray(shap.kmeans(Xs, 15).data)
-joblib.dump(dict(modelo=final, features=feats, umbral_alto=t_alto, umbral_bajo=t_bajo, nombre=nombre,
-                 etiquetas=m.ETQ, fondo_shap=fondo), out / "modelo_final.joblib")
-json.dump(dict(mejor_modelo=nombre, hiperparametros_finales={k: str(v) for k, v in gs.best_params_.items()},
-               umbral_alto=t_alto, umbral_bajo=t_bajo, predictores=feats, division=resumen, semilla=SEED,
-               desbalance="smote"), open(out / "configuracion_final.json", "w"), indent=2, ensure_ascii=False)
+joblib.dump(
+    dict(
+        modelo=final,
+        features=feats,
+        umbral_alto=t_alto,
+        umbral_bajo=t_bajo,
+        nombre=nombre,
+        etiquetas=m.ETQ,
+        fondo_shap=fondo,
+    ),
+    out / "modelo_final.joblib",
+)
+json.dump(
+    dict(
+        mejor_modelo=nombre,
+        hiperparametros_finales={k: str(v) for k, v in gs.best_params_.items()},
+        umbral_alto=t_alto,
+        umbral_bajo=t_bajo,
+        predictores=feats,
+        division=resumen,
+        semilla=SEED,
+        desbalance="smote",
+    ),
+    open(out / "configuracion_final.json", "w"),
+    indent=2,
+    ensure_ascii=False,
+)
 print("Modelo final SVM:", gs.best_params_, "umbrales", round(t_alto, 3), round(t_bajo, 3))
 # Entrada del prototipo: los 25 casos de prueba (sin etiqueta)
 d.iloc[te][["id"] + feats].to_csv(out / "casos_prueba_entrada.csv", index=False)
 d.iloc[te][["id", "eat26_total", "eat_positivo"]].to_csv(out / "casos_prueba_verdad.csv", index=False)
-pd.DataFrame({"id": d["id"].iloc[idx], "conjunto": np.where(np.isin(idx, tr), "entrenamiento",
-              np.where(np.isin(idx, va), "validacion", "prueba"))}).to_csv(out / "asignacion_conjuntos.csv", index=False)
+pd.DataFrame(
+    {
+        "id": d["id"].iloc[idx],
+        "conjunto": np.where(np.isin(idx, tr), "entrenamiento", np.where(np.isin(idx, va), "validacion", "prueba")),
+    }
+).to_csv(out / "asignacion_conjuntos.csv", index=False)

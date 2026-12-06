@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """Repite la division 80/20 con 100 semillas para mostrar cuanto varia el resultado de prueba.
 Uso: python3 -I repeticiones_122.py CARPETA_PROYECTO CSV_BASE CARPETA_SALIDA"""
+
 import importlib.util
 import sys
 import warnings
@@ -40,4 +40,4 @@ res = pd.DataFrame(Parallel(n_jobs=2)(delayed(una)(s) for s in range(100)))
 res.to_csv(out / "repeticiones_division.csv", index=False)
 print(res.describe().round(3).to_string())
 print("AUC SVM < 0.60 en", int((res.AUC_SVM < 0.60).sum()), "de 100 divisiones")
-print("AUC SVM > AUC solo BSQ en", int((res.AUC_SVM > res.AUC_LR_solo_BSQ).sum()), "de 100")
+print("AUC SVM > AUC solo BSQ en", int((res.AUC_LR_solo_BSQ < res.AUC_SVM).sum()), "de 100")

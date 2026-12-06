@@ -1,0 +1,26 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  calidad-y-pruebas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt -r requirements-dev.txt
+      - name: Estilo y calidad (ruff)
+        run: ruff check . && ruff format --check .
+      - name: Seguridad estática (bandit)
+        run: bandit -r aplicacion modelo app.py utils_modelo.py crear_demo.py -q
+      - name: Pruebas con cobertura
+        run: python -m pytest --cov --cov-fail-under=80 --cov-report=term-missing
+      - name: Dependencias con vulnerabilidades conocidas
+        run: pip-audit -r requirements.txt

@@ -1,0 +1,742 @@
+[
+ {
+  "id": "CP-01",
+  "requerimiento": "RF01",
+  "tecnica": "Caja negra",
+  "nivel": "Sistema",
+  "prueba": "test_sin_consentimiento_no_se_pasa_a_las_respuestas",
+  "descripcion": "Sin marcar C1 el botón «Continuar a las respuestas» está deshabilitado y P3 no aparece.",
+  "estado": "Aprobado",
+  "duracion_s": 0.126
+ },
+ {
+  "id": "CP-02",
+  "requerimiento": "RF01",
+  "tecnica": "Caja negra",
+  "nivel": "Sistema",
+  "prueba": "test_con_consentimiento_se_habilita_el_ingreso",
+  "descripcion": "Al marcar C1 el botón se habilita y se muestra el ingreso de respuestas.",
+  "estado": "Aprobado",
+  "duracion_s": 0.274
+ },
+ {
+  "id": "CP-03",
+  "requerimiento": "RF02",
+  "tecnica": "Caja negra",
+  "nivel": "Sistema",
+  "prueba": "test_ingreso_pregunta_por_pregunta_completo",
+  "descripcion": "Respondiendo las 34 preguntas del BSQ y las 21 del DASS-21 el sistema calcula y muestra el resultado.",
+  "estado": "Aprobado",
+  "duracion_s": 0.499
+ },
+ {
+  "id": "CP-04",
+  "requerimiento": "RF03",
+  "tecnica": "Caja negra",
+  "nivel": "Sistema",
+  "prueba": "test_pregunta_sin_responder_se_avisa_y_no_clasifica",
+  "descripcion": "Si falta una pregunta el sistema dice cuál falta y no pasa al resultado.",
+  "estado": "Aprobado",
+  "duracion_s": 0.344
+ },
+ {
+  "id": "CP-05",
+  "requerimiento": "RF03",
+  "tecnica": "Caja negra",
+  "nivel": "Unitaria",
+  "prueba": "test_validacion_devuelve_todos_los_errores_a_la_vez",
+  "descripcion": "Con edad, año, BSQ y DASS inválidos el sistema lista todos los errores en una sola respuesta.",
+  "estado": "Aprobado",
+  "duracion_s": 0.0
+ },
+ {
+  "id": "CP-06",
+  "requerimiento": "RF03",
+  "tecnica": "Caja negra",
+  "nivel": "Unitaria",
+  "prueba": "test_validacion_valores_limite_de_edad[17-False]",
+  "descripcion": "La edad se acepta de 18 a 60 años; 17 y 61 se rechazan (valores límite).",
+  "estado": "Aprobado",
+  "duracion_s": 0.0
+ },
+ {
+  "id": "CP-06",
+  "requerimiento": "RF03",
+  "tecnica": "Caja negra",
+  "nivel": "Unitaria",
+  "prueba": "test_validacion_valores_limite_de_edad[18-True]",
+  "descripcion": "La edad se acepta de 18 a 60 años; 17 y 61 se rechazan (valores límite).",
+  "estado": "Aprobado",
+  "duracion_s": 0.0
+ },
+ {
+  "id": "CP-06",
+  "requerimiento": "RF03",
+  "tecnica": "Caja negra",
+  "nivel": "Unitaria",
+  "prueba": "test_validacion_valores_limite_de_edad[60-True]",
+  "descripcion": "La edad se acepta de 18 a 60 años; 17 y 61 se rechazan (valores límite).",
+  "estado": "Aprobado",
+  "duracion_s": 0.0
+ },
+ {
+  "id": "CP-06",
+  "requerimiento": "RF03",
+  "tecnica": "Caja negra",
+  "nivel": "Unitaria",
+  "prueba": "test_validacion_valores_limite_de_edad[61-False]",
+  "descripcion": "La edad se acepta de 18 a 60 años; 17 y 61 se rechazan (valores límite).",
+  "estado": "Aprobado",
+  "duracion_s": 0.0
+ },
+ {
+  "id": "CP-07",
+  "requerimiento": "RF03",
+  "tecnica": "Caja negra",
+  "nivel": "Unitaria",
+  "prueba": "test_peso_y_talla_deben_ir_juntos",
+  "descripcion": "Peso sin talla (o talla sin peso) es un error; ambos vacíos es válido.",
+  "estado": "Aprobado",
+  "duracion_s": 0.0
+ },
+ {
+  "id": "CP-08",
+  "requerimiento": "RF03",
+  "tecnica": "Caja negra",
+  "nivel": "Sistema",
+  "prueba": "test_datos_invalidos_muestran_todos_los_errores",
+  "descripcion": "Edad 15, sin sexo ni año: se muestran los tres errores juntos y no se clasifica.",
+  "estado": "Aprobado",
+  "duracion_s": 0.383
+ },
+ {
+  "id": "CP-09",
+  "requerimiento": "RF04",
+  "tecnica": "Caja negra",
+  "nivel": "Integración",
+  "prueba": "test_dato_faltante_no_detiene_la_clasificacion",
+  "descripcion": "Sin peso ni talla el IMC queda vacío, se imputa y el sistema igual clasifica.",
+  "estado": "Aprobado",
+  "duracion_s": 0.015
+ },
+ {
+  "id": "CP-10",
+  "requerimiento": "RF04",
+  "tecnica": "Caja blanca",
+  "nivel": "Unitaria",
+  "prueba": "test_rango_de_edad_cubre_todas_las_ramas[18-18-20]",
+  "descripcion": "Se guarda el rango y no la edad exacta; se recorren las cuatro ramas de la función.",
+  "estado": "Aprobado",
+  "duracion_s": 0.0
+ },
+ {
+  "id": "CP-10",
+  "requerimiento": "RF04",
+  "tecnica": "Caja blanca",
+  "nivel": "Unitaria",
+  "prueba": "test_rango_de_edad_cubre_todas_las_ramas[20-18-20]",
+  "descripcion": "Se guarda el rango y no la edad exacta; se recorren las cuatro ramas de la función.",
+  "estado": "Aprobado",
+  "duracion_s": 0.0
+ },
+ {
+  "id": "CP-10",
+  "requerimiento": "RF04",
+  "tecnica": "Caja blanca",
+  "nivel": "Unitaria",
+  "prueba": "test_rango_de_edad_cubre_todas_las_ramas[21-21-23]",
+  "descripcion": "Se guarda el rango y no la edad exacta; se recorren las cuatro ramas de la función.",
+  "estado": "Aprobado",
+  "duracion_s": 0.0
+ },
+ {
+  "id": "CP-10",
+  "requerimiento": "RF04",
+  "tecnica": "Caja blanca",
+  "nivel": "Unitaria",
+  "prueba": "test_rango_de_edad_cubre_todas_las_ramas[23-21-23]",
+  "descripcion": "Se guarda el rango y no la edad exacta; se recorren las cuatro ramas de la función.",
+  "estado": "Aprobado",
+  "duracion_s": 0.0
+ },
+ {
+  "id": "CP-10",
+  "requerimiento": "RF04",
+  "tecnica": "Caja blanca",
+  "nivel": "Unitaria",
+  "prueba": "test_rango_de_edad_cubre_todas_las_ramas[24-24-26]",
+  "descripcion": "Se guarda el rango y no la edad exacta; se recorren las cuatro ramas de la función.",
+  "estado": "Aprobado",
+  "duracion_s": 0.0
+ },
+ {
+  "id": "CP-10",
+  "requerimiento": "RF04",
+  "tecnica": "Caja blanca",
+  "nivel": "Unitaria",
+  "prueba": "test_rango_de_edad_cubre_todas_las_ramas[27-27 o m\\xe1s]",
+  "descripcion": "Se guarda el rango y no la edad exacta; se recorren las cuatro ramas de la función.",
+  "estado": "Aprobado",
+  "duracion_s": 0.0
+ },
+ {
+  "id": "CP-11",
+  "requerimiento": "RF05",
+  "tecnica": "Caja blanca",
+  "nivel": "Unitaria",
+  "prueba": "test_puntajes_bsq_dass_e_imc",
+  "descripcion": "BSQ suma 34 ítems; DASS-21 suma 7 ítems por subescala y multiplica por 2; IMC = peso / talla².",
+  "estado": "Aprobado",
+  "duracion_s": 0.0
+ },
+ {
+  "id": "CP-12",
+  "requerimiento": "RF05",
+  "tecnica": "Caja negra",
+  "nivel": "Integración",
+  "prueba": "test_puntajes_contra_calculo_manual_de_10_casos",
+  "descripcion": "Contraste con un cálculo independiente (suma por posición) de 10 estudiantes simulados.",
+  "estado": "Aprobado",
+  "duracion_s": 0.001
+ },
+ {
+  "id": "CP-13",
+  "requerimiento": "RF06",
+  "tecnica": "Caja negra",
+  "nivel": "Integración",
+  "prueba": "test_resultado_trae_puntaje_banda_y_version",
+  "descripcion": "El resultado incluye puntaje entre 0 y 1, banda, tres factores y la versión del modelo.",
+  "estado": "Aprobado",
+  "duracion_s": 0.014
+ },
+ {
+  "id": "CP-14",
+  "requerimiento": "RF06",
+  "tecnica": "Caja negra",
+  "nivel": "Integración",
+  "prueba": "test_mayor_bsq_no_baja_el_puntaje",
+  "descripcion": "Al subir solo el BSQ el puntaje no disminuye (coherencia clínica básica).",
+  "estado": "Aprobado",
+  "duracion_s": 0.098
+ },
+ {
+  "id": "CP-15",
+  "requerimiento": "RF06",
+  "tecnica": "Caja blanca",
+  "nivel": "Unitaria",
+  "prueba": "test_banda_en_los_tres_caminos_y_en_los_cortes",
+  "descripcion": "La banda es alta desde el corte alto, baja por debajo del corte bajo e intermedia en medio (valores límite).",
+  "estado": "Aprobado",
+  "duracion_s": 0.0
+ },
+ {
+  "id": "CP-16",
+  "requerimiento": "RF06",
+  "tecnica": "Caja blanca",
+  "nivel": "Unitaria",
+  "prueba": "test_modelo_alterado_no_se_carga",
+  "descripcion": "Si el archivo del modelo cambia un solo byte, el SHA-256 no coincide y el sistema se niega a cargarlo.",
+  "estado": "Aprobado",
+  "duracion_s": 0.001
+ },
+ {
+  "id": "CP-17",
+  "requerimiento": "RF06",
+  "tecnica": "Caja blanca",
+  "nivel": "Unitaria",
+  "prueba": "test_zona_de_duda_se_abre_cuando_hay_un_solo_corte",
+  "descripcion": "El modelo vigente tiene un solo corte (0.419); el registro abre una zona de duda de ±0.04 alrededor.",
+  "estado": "Aprobado",
+  "duracion_s": 0.001
+ },
+ {
+  "id": "CP-18",
+  "requerimiento": "RF07",
+  "tecnica": "Caja negra",
+  "nivel": "Integración",
+  "prueba": "test_guardado_anonimo_asigna_codigos_correlativos",
+  "descripcion": "Dos casos anónimos reciben ANON-0001 y ANON-0002; un caso con código de estudiante no recibe código anónimo.",
+  "estado": "Aprobado",
+  "duracion_s": 0.02
+ },
+ {
+  "id": "CP-19",
+  "requerimiento": "RF07",
+  "tecnica": "Caja negra",
+  "nivel": "Integración",
+  "prueba": "test_el_codigo_del_estudiante_no_queda_en_la_base",
+  "descripcion": "Tras guardar con código 20260001, el archivo de la base no contiene ese número ni el hash simple del número.",
+  "estado": "Aprobado",
+  "duracion_s": 0.017
+ },
+ {
+  "id": "CP-20",
+  "requerimiento": "RF07",
+  "tecnica": "Caja blanca",
+  "nivel": "Unitaria",
+  "prueba": "test_hmac_normaliza_y_depende_del_secreto",
+  "descripcion": "El mismo código con espacios o minúsculas da el mismo HMAC; otro secreto da otro HMAC; solo se admiten dígitos.",
+  "estado": "Aprobado",
+  "duracion_s": 0.0
+ },
+ {
+  "id": "CP-21",
+  "requerimiento": "RF09",
+  "tecnica": "Caja negra",
+  "nivel": "Integración",
+  "prueba": "test_historial_por_codigo_ordenado_de_antiguo_a_reciente",
+  "descripcion": "Tres atenciones del mismo código aparecen juntas, de la más antigua a la más reciente.",
+  "estado": "Aprobado",
+  "duracion_s": 0.051
+ },
+ {
+  "id": "CP-22",
+  "requerimiento": "RF09",
+  "tecnica": "Caja negra",
+  "nivel": "Integración",
+  "prueba": "test_filtro_por_banda",
+  "descripcion": "El filtro por banda devuelve solo los casos de esa banda.",
+  "estado": "Aprobado",
+  "duracion_s": 0.028
+ },
+ {
+  "id": "CP-23",
+  "requerimiento": "RNF03",
+  "tecnica": "Caja negra",
+  "nivel": "Integración",
+  "prueba": "test_inyeccion_sql_no_altera_las_consultas[' OR '1'='1]",
+  "descripcion": "Cargas típicas de inyección SQL en el buscador y en el usuario no devuelven casos ni borran tablas.",
+  "estado": "Aprobado",
+  "duracion_s": 0.015
+ },
+ {
+  "id": "CP-23",
+  "requerimiento": "RNF03",
+  "tecnica": "Caja negra",
+  "nivel": "Integración",
+  "prueba": "test_inyeccion_sql_no_altera_las_consultas[ANON-0001'; DROP TABLE caso;--]",
+  "descripcion": "Cargas típicas de inyección SQL en el buscador y en el usuario no devuelven casos ni borran tablas.",
+  "estado": "Aprobado",
+  "duracion_s": 0.015
+ },
+ {
+  "id": "CP-23",
+  "requerimiento": "RNF03",
+  "tecnica": "Caja negra",
+  "nivel": "Integración",
+  "prueba": "test_inyeccion_sql_no_altera_las_consultas[\" OR 1=1 --]",
+  "descripcion": "Cargas típicas de inyección SQL en el buscador y en el usuario no devuelven casos ni borran tablas.",
+  "estado": "Aprobado",
+  "duracion_s": 0.015
+ },
+ {
+  "id": "CP-24",
+  "requerimiento": "RNF03",
+  "tecnica": "Caja blanca",
+  "nivel": "Unitaria",
+  "prueba": "test_contrasena_con_sal_y_comparacion_en_tiempo_constante",
+  "descripcion": "La misma contraseña genera hashes distintos (sal aleatoria) y ambos verifican; una contraseña distinta no.",
+  "estado": "Aprobado",
+  "duracion_s": 0.005
+ },
+ {
+  "id": "CP-25",
+  "requerimiento": "RNF03",
+  "tecnica": "Caja negra",
+  "nivel": "Integración",
+  "prueba": "test_autenticacion_correcta_e_incorrecta",
+  "descripcion": "Credenciales válidas devuelven el rol; usuario inexistente o contraseña errónea devuelven nada.",
+  "estado": "Aprobado",
+  "duracion_s": 0.003
+ },
+ {
+  "id": "CP-26",
+  "requerimiento": "RNF03",
+  "tecnica": "Caja blanca",
+  "nivel": "Unitaria",
+  "prueba": "test_secreto_hmac_se_toma_de_variable_o_archivo",
+  "descripcion": "El secreto sale de TCA_SECRETO; sin ella se crea un archivo local con 64 caracteres hexadecimales.",
+  "estado": "Aprobado",
+  "duracion_s": 0.001
+ },
+ {
+  "id": "CP-27",
+  "requerimiento": "RNF04",
+  "tecnica": "Caja negra",
+  "nivel": "Sistema",
+  "prueba": "test_clasificar_tarda_menos_de_3_segundos_en_el_percentil_95",
+  "descripcion": "100 clasificaciones completas (validar, puntajes, modelo y SHAP): el percentil 95 es ≤ 3 s.",
+  "estado": "Aprobado",
+  "duracion_s": 1.345
+ },
+ {
+  "id": "CP-28",
+  "requerimiento": "RNF06",
+  "tecnica": "Caja negra",
+  "nivel": "Integración",
+  "prueba": "test_misma_entrada_misma_salida_en_100_repeticiones",
+  "descripcion": "100 repeticiones de la misma entrada dan el mismo puntaje, la misma banda y los mismos factores.",
+  "estado": "Aprobado",
+  "duracion_s": 1.442
+ },
+ {
+  "id": "CP-29",
+  "requerimiento": "RNF08",
+  "tecnica": "Caja blanca",
+  "nivel": "Unitaria",
+  "prueba": "test_siempre_hay_tres_factores_ordenados_por_peso[34]",
+  "descripcion": "La explicación entrega 3 factores ordenados por peso absoluto, con el efecto sube o baja el riesgo.",
+  "estado": "Aprobado",
+  "duracion_s": 0.012
+ },
+ {
+  "id": "CP-29",
+  "requerimiento": "RNF08",
+  "tecnica": "Caja blanca",
+  "nivel": "Unitaria",
+  "prueba": "test_siempre_hay_tres_factores_ordenados_por_peso[100]",
+  "descripcion": "La explicación entrega 3 factores ordenados por peso absoluto, con el efecto sube o baja el riesgo.",
+  "estado": "Aprobado",
+  "duracion_s": 0.012
+ },
+ {
+  "id": "CP-29",
+  "requerimiento": "RNF08",
+  "tecnica": "Caja blanca",
+  "nivel": "Unitaria",
+  "prueba": "test_siempre_hay_tres_factores_ordenados_por_peso[204]",
+  "descripcion": "La explicación entrega 3 factores ordenados por peso absoluto, con el efecto sube o baja el riesgo.",
+  "estado": "Aprobado",
+  "duracion_s": 0.013
+ },
+ {
+  "id": "CP-30",
+  "requerimiento": "RNF07",
+  "tecnica": "Caja blanca",
+  "nivel": "Unitaria",
+  "prueba": "test_todos_los_modulos_tienen_documentacion",
+  "descripcion": "Cada módulo de aplicacion/ y modelo/ tiene su docstring, y el README describe cómo ejecutar el sistema.",
+  "estado": "Aprobado",
+  "duracion_s": 0.006
+ },
+ {
+  "id": "CP-31",
+  "requerimiento": "RF07",
+  "tecnica": "Caja blanca",
+  "nivel": "Integración",
+  "prueba": "test_migracion_de_una_base_anterior_conserva_los_casos[False]",
+  "descripcion": "Una base de la versión anterior (con o sin EAT-26) se actualiza al iniciar y no pierde ningún caso.",
+  "estado": "Aprobado",
+  "duracion_s": 0.017
+ },
+ {
+  "id": "CP-31",
+  "requerimiento": "RF07",
+  "tecnica": "Caja blanca",
+  "nivel": "Integración",
+  "prueba": "test_migracion_de_una_base_anterior_conserva_los_casos[True]",
+  "descripcion": "Una base de la versión anterior (con o sin EAT-26) se actualiza al iniciar y no pierde ningún caso.",
+  "estado": "Aprobado",
+  "duracion_s": 0.016
+ },
+ {
+  "id": "CP-32",
+  "requerimiento": "RNF03",
+  "tecnica": "Caja blanca",
+  "nivel": "Unitaria",
+  "prueba": "test_def01_contrasena_con_bcrypt",
+  "descripcion": "Diseño P5: el hash de contraseña es bcrypt (prefijo $2b$) y las cuentas con el hash anterior se actualizan.",
+  "estado": "Aprobado",
+  "duracion_s": 0.002
+ },
+ {
+  "id": "CP-33",
+  "requerimiento": "RF09",
+  "tecnica": "Caja negra",
+  "nivel": "Integración",
+  "prueba": "test_def02_la_base_tiene_auditoria",
+  "descripcion": "Diseño P5/P6: existe la tabla de auditoría y cada consulta de casos deja un registro sin datos clínicos.",
+  "estado": "Aprobado",
+  "duracion_s": 0.003
+ },
+ {
+  "id": "CP-34",
+  "requerimiento": "RF06",
+  "tecnica": "Caja negra",
+  "nivel": "Sistema",
+  "prueba": "test_resultado_muestra_banda_y_tres_factores",
+  "descripcion": "El resultado muestra la banda, el puntaje, tres factores con su aporte y el aviso de que no es diagnóstico.",
+  "estado": "Aprobado",
+  "duracion_s": 0.53
+ },
+ {
+  "id": "CP-35",
+  "requerimiento": "RF07",
+  "tecnica": "Caja negra",
+  "nivel": "Sistema",
+  "prueba": "test_descartar_no_deja_ninguna_fila",
+  "descripcion": "«Descartar sin guardar» vuelve al inicio del flujo y la base queda con 0 casos.",
+  "estado": "Aprobado",
+  "duracion_s": 0.723
+ },
+ {
+  "id": "CP-36",
+  "requerimiento": "RF07",
+  "tecnica": "Caja negra",
+  "nivel": "Sistema",
+  "prueba": "test_guardar_anonimo_desde_la_interfaz",
+  "descripcion": "Guardar como anónimo crea un caso sin código de estudiante y muestra el código ANON-0001.",
+  "estado": "Aprobado",
+  "duracion_s": 0.944
+ },
+ {
+  "id": "CP-37",
+  "requerimiento": "RF07",
+  "tecnica": "Caja negra",
+  "nivel": "Sistema",
+  "prueba": "test_guardar_con_codigo_exige_c2_y_codigo_numerico",
+  "descripcion": "Sin C2, sin código o con código no numérico no se guarda; con C2 y número válido se guarda como HMAC.",
+  "estado": "Aprobado",
+  "duracion_s": 1.612
+ },
+ {
+  "id": "CP-38",
+  "requerimiento": "RF09",
+  "tecnica": "Caja negra",
+  "nivel": "Sistema",
+  "prueba": "test_historial_del_estudiante_tras_dos_atenciones",
+  "descripcion": "Dos atenciones con el mismo código quedan en un solo historial y el segundo guardado lo avisa.",
+  "estado": "Aprobado",
+  "duracion_s": 1.765
+ },
+ {
+  "id": "CP-39",
+  "requerimiento": "RF08",
+  "tecnica": "Caja negra",
+  "nivel": "Sistema",
+  "prueba": "test_sin_sesion_no_se_ve_ningun_resultado",
+  "descripcion": "Sin iniciar sesión solo existe la pantalla de ingreso: no hay ruta para ver casos ni resultados.",
+  "estado": "Aprobado",
+  "duracion_s": 0.001
+ },
+ {
+  "id": "CP-40",
+  "requerimiento": "RNF03",
+  "tecnica": "Caja negra",
+  "nivel": "Sistema",
+  "prueba": "test_cinco_intentos_fallidos_bloquean_el_ingreso",
+  "descripcion": "Tras 5 contraseñas incorrectas el sistema bloquea el ingreso, aunque luego se escriba la correcta.",
+  "estado": "Aprobado",
+  "duracion_s": 0.459
+ },
+ {
+  "id": "CP-41",
+  "requerimiento": "RNF03",
+  "tecnica": "Caja negra",
+  "nivel": "Sistema",
+  "prueba": "test_la_sesion_se_cierra_a_los_15_minutos",
+  "descripcion": "Con más de 15 minutos sin actividad la sesión se cierra y se pide ingresar de nuevo.",
+  "estado": "Aprobado",
+  "duracion_s": 0.132
+ },
+ {
+  "id": "CP-42",
+  "requerimiento": "RNF02",
+  "tecnica": "Caja negra",
+  "nivel": "Sistema",
+  "prueba": "test_la_captura_no_tiene_limite_de_tiempo",
+  "descripcion": "Pasar 14 minutos en el ingreso de respuestas no corta el caso: se puede seguir y calcular.",
+  "estado": "Aprobado",
+  "duracion_s": 0.579
+ },
+ {
+  "id": "CP-43",
+  "requerimiento": "RF10",
+  "tecnica": "Caja negra",
+  "nivel": "Sistema",
+  "prueba": "test_panel_no_muestra_grupos_menores_de_5",
+  "descripcion": "Con 3 casos el panel no muestra cifras; con 6 casos (1 en banda alta) la celda de banda alta dice «menos de 5».",
+  "estado": "Aprobado",
+  "duracion_s": 0.648
+ },
+ {
+  "id": "CP-44",
+  "requerimiento": "RF10",
+  "tecnica": "Caja negra",
+  "nivel": "Sistema",
+  "prueba": "test_panel_sin_casos_no_falla",
+  "descripcion": "Con la base vacía el panel muestra un aviso y no lanza excepciones.",
+  "estado": "Aprobado",
+  "duracion_s": 0.193
+ },
+ {
+  "id": "CP-45",
+  "requerimiento": "RNF03",
+  "tecnica": "Caja negra",
+  "nivel": "Sistema",
+  "prueba": "test_def03_el_rol_equipo_no_ve_casos",
+  "descripcion": "Diseño P5: un usuario con rol «Equipo» no ve «Casos guardados» en el menú y, si la pide, recibe acceso denegado.",
+  "estado": "Aprobado",
+  "duracion_s": 0.516
+ },
+ {
+  "id": "CP-46",
+  "requerimiento": "RNF03",
+  "tecnica": "Caja negra",
+  "nivel": "Sistema",
+  "prueba": "test_def04_el_bloqueo_sigue_en_una_sesion_nueva",
+  "descripcion": "Diseño P6: el bloqueo de 15 min es por cuenta; una sesión nueva del navegador no lo reinicia.",
+  "estado": "Aprobado",
+  "duracion_s": 0.821
+ },
+ {
+  "id": "CP-47",
+  "requerimiento": "UC10",
+  "tecnica": "Caja negra",
+  "nivel": "Sistema",
+  "prueba": "test_def05_el_cambio_de_contrasena_persiste",
+  "descripcion": "Diseño P7: con la temporal que emite el equipo se define la contraseña nueva y la anterior deja de funcionar.",
+  "estado": "Aprobado",
+  "duracion_s": 0.297
+ },
+ {
+  "id": "CP-48",
+  "requerimiento": "UC02",
+  "tecnica": "Caja negra",
+  "nivel": "Sistema",
+  "prueba": "test_def06_guardar_avance_y_retomar",
+  "descripcion": "Diseño P7: en P3 existe «Guardar avance y continuar después» y en Inicio «Retomar atención en pausa».",
+  "estado": "Aprobado",
+  "duracion_s": 0.514
+ },
+ {
+  "id": "CP-49",
+  "requerimiento": "UC10",
+  "tecnica": "Caja negra",
+  "nivel": "Sistema",
+  "prueba": "test_mi_perfil_muestra_la_cuenta_y_cambia_la_contrasena",
+  "descripcion": "UAT-07: en «Mi perfil» se ven usuario y rol, se cambia la contraseña con la actual y se registra la actividad.",
+  "estado": "Aprobado",
+  "duracion_s": 0.252
+ },
+ {
+  "id": "CP-50",
+  "requerimiento": "UC10",
+  "tecnica": "Caja negra",
+  "nivel": "Sistema",
+  "prueba": "test_mi_perfil_rechaza_la_contrasena_actual_incorrecta",
+  "descripcion": "Con la contraseña actual equivocada el cambio se rechaza y la contraseña no cambia.",
+  "estado": "Aprobado",
+  "duracion_s": 0.246
+ },
+ {
+  "id": "CP-51",
+  "requerimiento": "RNF03",
+  "tecnica": "Caja negra",
+  "nivel": "Sistema",
+  "prueba": "test_el_equipo_emite_temporal_y_desbloquea_desde_su_pantalla",
+  "descripcion": "El rol Equipo ve «Administración de cuentas», emite una temporal y desbloquea una cuenta bloqueada.",
+  "estado": "Aprobado",
+  "duracion_s": 0.395
+ },
+ {
+  "id": "CP-52",
+  "requerimiento": "RNF03",
+  "tecnica": "Caja negra",
+  "nivel": "Integración",
+  "prueba": "test_bloqueo_por_cuenta_expira_a_los_15_minutos",
+  "descripcion": "5 fallos bloquean la cuenta 15 min (aunque se use la contraseña correcta); no afecta a otras cuentas y vence.",
+  "estado": "Aprobado",
+  "duracion_s": 0.02
+ },
+ {
+  "id": "CP-53",
+  "requerimiento": "UC10",
+  "tecnica": "Caja negra",
+  "nivel": "Integración",
+  "prueba": "test_temporal_vence_a_las_24_horas_y_es_de_un_solo_uso",
+  "descripcion": "La temporal vale 24 h: a las 25 h se rechaza; una temporal usada a tiempo no sirve por segunda vez.",
+  "estado": "Aprobado",
+  "duracion_s": 0.012
+ },
+ {
+  "id": "CP-54",
+  "requerimiento": "RNF03",
+  "tecnica": "Caja negra",
+  "nivel": "Integración",
+  "prueba": "test_cuenta_con_hash_anterior_se_actualiza_a_bcrypt_al_ingresar",
+  "descripcion": "Una cuenta guardada con el formato anterior (SHA-256 con sal) ingresa y su hash pasa a bcrypt.",
+  "estado": "Aprobado",
+  "duracion_s": 0.006
+ },
+ {
+  "id": "CP-55",
+  "requerimiento": "RNF03",
+  "tecnica": "Caja blanca",
+  "nivel": "Unitaria",
+  "prueba": "test_politica_de_contrasena_en_sus_limites[aaaaaaaaaaa-x-False]",
+  "descripcion": "La contraseña nueva tiene de 12 a 64 caracteres y es distinta de la anterior (valores límite).",
+  "estado": "Aprobado",
+  "duracion_s": 0.0
+ },
+ {
+  "id": "CP-55",
+  "requerimiento": "RNF03",
+  "tecnica": "Caja blanca",
+  "nivel": "Unitaria",
+  "prueba": "test_politica_de_contrasena_en_sus_limites[aaaaaaaaaaaa-x-True]",
+  "descripcion": "La contraseña nueva tiene de 12 a 64 caracteres y es distinta de la anterior (valores límite).",
+  "estado": "Aprobado",
+  "duracion_s": 0.0
+ },
+ {
+  "id": "CP-55",
+  "requerimiento": "RNF03",
+  "tecnica": "Caja blanca",
+  "nivel": "Unitaria",
+  "prueba": "test_politica_de_contrasena_en_sus_limites[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-x-True]",
+  "descripcion": "La contraseña nueva tiene de 12 a 64 caracteres y es distinta de la anterior (valores límite).",
+  "estado": "Aprobado",
+  "duracion_s": 0.0
+ },
+ {
+  "id": "CP-55",
+  "requerimiento": "RNF03",
+  "tecnica": "Caja blanca",
+  "nivel": "Unitaria",
+  "prueba": "test_politica_de_contrasena_en_sus_limites[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-x-False]",
+  "descripcion": "La contraseña nueva tiene de 12 a 64 caracteres y es distinta de la anterior (valores límite).",
+  "estado": "Aprobado",
+  "duracion_s": 0.0
+ },
+ {
+  "id": "CP-55",
+  "requerimiento": "RNF03",
+  "tecnica": "Caja blanca",
+  "nivel": "Unitaria",
+  "prueba": "test_politica_de_contrasena_en_sus_limites[aaaaaaaaaaaa-aaaaaaaaaaaa-False]",
+  "descripcion": "La contraseña nueva tiene de 12 a 64 caracteres y es distinta de la anterior (valores límite).",
+  "estado": "Aprobado",
+  "duracion_s": 0.0
+ },
+ {
+  "id": "CP-55",
+  "requerimiento": "RNF03",
+  "tecnica": "Caja blanca",
+  "nivel": "Unitaria",
+  "prueba": "test_politica_de_contrasena_en_sus_limites[-x-False]",
+  "descripcion": "La contraseña nueva tiene de 12 a 64 caracteres y es distinta de la anterior (valores límite).",
+  "estado": "Aprobado",
+  "duracion_s": 0.0
+ },
+ {
+  "id": "CP-56",
+  "requerimiento": "UC02",
+  "tecnica": "Caja negra",
+  "nivel": "Integración",
+  "prueba": "test_avance_se_guarda_se_lee_y_se_borra",
+  "descripcion": "El avance de una atención en pausa se guarda por usuario, se recupera igual y se elimina al retomarlo.",
+  "estado": "Aprobado",
+  "duracion_s": 0.005
+ }
+]

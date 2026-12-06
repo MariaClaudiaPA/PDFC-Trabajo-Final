@@ -1,0 +1,34 @@
+[project]
+name = "tca-sistema"
+version = "1.1.0"
+description = "Sistema de apoyo a la detección temprana del riesgo de TCA (PFC, EPIS-UCSM)"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = [".venv", "casos_demo.db"]
+
+[tool.ruff.lint]
+# E/W pycodestyle, F pyflakes, I orden de imports, N nombres, B bugbear, S seguridad (bandit),
+# C90 complejidad ciclomática, UP modernización, SIM simplificaciones
+select = ["E", "F", "W", "I", "N", "B", "S", "C90", "UP", "SIM"]
+# N803/N806: «X» es la convención de scikit-learn para la matriz de predictores (se mantiene).
+ignore = ["N803", "N806"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S608", "E501"]   # assert es el mecanismo de pytest
+"app.py" = ["E501"]   # textos de interfaz y CSS en cadenas largas
+"entrenamiento/*" = ["E501", "S101", "S603", "E402", "E701", "E731", "N802", "SIM115", "C901", "B905"]  # scripts offline de investigación
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.coverage.run]
+branch = true
+source = ["aplicacion", "modelo", "app"]

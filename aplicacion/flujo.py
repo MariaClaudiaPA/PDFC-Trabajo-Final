@@ -1,5 +1,5 @@
-# -*- coding: utf-8 -*-
 """Orquesta la atención de un caso (UC02): validar → preprocesar → puntajes → detectar → explicar."""
+
 from modelo.deteccion import detectar
 from modelo.explicacion import factores, texto_factor
 
@@ -11,8 +11,11 @@ def preparar(entrada):
 
     Devuelve (datos, errores). Si hay errores, datos es None."""
     d = {
-        "edad": entrada.get("edad"), "sexo": entrada.get("sexo"), "anio": entrada.get("anio"),
-        "peso": entrada.get("peso") or None, "talla": entrada.get("talla") or None,
+        "edad": entrada.get("edad"),
+        "sexo": entrada.get("sexo"),
+        "anio": entrada.get("anio"),
+        "peso": entrada.get("peso") or None,
+        "talla": entrada.get("talla") or None,
     }
     d["bsq_total"] = puntajes.bsq_total(entrada["bsq"]) if entrada.get("bsq") else entrada.get("bsq_total")
     d["dass"] = puntajes.dass_subescalas(entrada["dass"]) if entrada.get("dass") else entrada.get("dass_sub")
@@ -32,7 +35,10 @@ def atender(entrada, obj):
     X, p, b = detectar(obj, datos)
     detalle = factores(obj, X)
     resultado = {
-        "probabilidad": p, "banda": b, "detalle": detalle,
-        "factores": [texto_factor(f) for f in detalle], "version": obj["version"],
+        "probabilidad": p,
+        "banda": b,
+        "detalle": detalle,
+        "factores": [texto_factor(f) for f in detalle],
+        "version": obj["version"],
     }
     return datos, resultado, []

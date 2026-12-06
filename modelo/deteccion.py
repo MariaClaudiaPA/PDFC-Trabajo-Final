@@ -1,9 +1,9 @@
-# -*- coding: utf-8 -*-
 """Detección (S6): probabilidad de cribado EAT-26 positivo y banda de lectura.
 
 La probabilidad de la SVM ordena el riesgo pero NO está calibrada; por eso se presenta en bandas.
 La banda no es un diagnóstico ni equivale al nivel bajo/medio/alto del EAT-26.
 """
+
 import numpy as np
 import pandas as pd
 

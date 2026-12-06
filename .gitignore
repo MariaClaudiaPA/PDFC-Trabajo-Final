@@ -1,4 +1,9 @@
-__pycache__/
-*.pyc
+
+.coverage
+.pytest_cache/
+.ruff_cache/
+.secreto
 .venv/
+__pycache__/
+casos.db
 casos_demo.db

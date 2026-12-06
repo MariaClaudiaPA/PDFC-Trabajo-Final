@@ -20,13 +20,16 @@ streamlit run app.py
 
 En Windows también sirve hacer doble clic en `ejecutar.bat` (crea el entorno e instala lo necesario la primera vez). En Linux o Mac, `bash ejecutar.sh`.
 
-Se abre en `http://localhost:8501`. Usuario de demostración: **especialista**, contraseña **bienestar2026**.
+Se abre en `http://localhost:8501`. Usuarios de demostración: **especialista** / **bienestar2026** (atiende casos) y **equipo** / **equipo-demo-2026** (administra cuentas). Cámbielas antes de cualquier uso real.
 
 ## Qué hace cada pantalla
 
 | Pantalla | Qué hace |
 |---|---|
-| Inicio de sesión | Autentica al especialista (contraseña con hash SHA-256 y sal). |
+| Inicio de sesión | Autentica por cuenta (contraseña con bcrypt; las cuentas con hash anterior se migran al primer ingreso correcto). Cinco intentos fallidos bloquean esa cuenta 15 minutos. |
+| Mi perfil | Datos de la cuenta (usuario, rol, último ingreso), cambio real de contraseña con las reglas de seguridad y cierre de sesión. |
+| Administración de cuentas (rol Equipo) | Lista de cuentas, emisión de contraseña temporal (vale 24 h y un solo uso), desbloqueo y consulta de la bitácora de auditoría. |
+| Nuevo caso (pausa) | «Guardar avance y continuar después» conserva el borrador de la atención y lo retoma al volver a entrar. |
 | Nuevo caso, paso 1 | Consentimiento informado C1; habilita el ingreso de datos. |
 | Nuevo caso, paso 2 | Ingreso ítem por ítem (BSQ-34 y DASS-21) o de puntajes totales; valida todo a la vez y calcula IMC y puntajes con las reglas de `01_limpieza.py`. |
 | Nuevo caso, paso 3 | Resultado con banda, tres factores SHAP y versión del modelo; guardar con código de estudiante (C2) o de forma anónima con código anónimo, o descartar. |
@@ -57,7 +60,7 @@ utils_modelo.py              Clase SVCSigmoide, necesaria para cargar el modelo 
 1. **Texto de los ítems del BSQ-34.** El archivo `datos/items_bsq.json` trae 34 cadenas vacías; si las completa con el texto del cuestionario aplicado, la app lo muestra junto a cada ítem. Sin eso, muestra «Ítem 1» a «Ítem 34» y se transcriben las respuestas del cuestionario. Los ítems del DASS-21 ya están en `app.py`.
 2. **Textos de consentimiento C1 y C2.** Son textos de ejemplo en `app.py`; reemplácelos por los aprobados.
 3. **Modelo.** Por defecto se usa `modelo_division_97.joblib`: la SVM de la división 77 entrenamiento / 20 validación / 25 prueba de los 122 casos reales (ajustada con los 97 de desarrollo; los 25 de prueba no se usaron). Tiene un solo punto de corte (0.419); el prototipo abre una zona de duda de ±0.04 a su alrededor (propuesta por confirmar con el asesor). Para usar el ajustado con los 122, ejecute con `TCA_MODELO=modelo_final.joblib streamlit run app.py`.
-4. **Alcance del prototipo.** Persistencia en SQLite local; la migración a PostgreSQL (Supabase), el cifrado Fernet del campo de identidad, bcrypt, el despliegue en la nube y las pantallas P1a, P1b, P7 y P8 del diseño quedan como mejora posterior.
+4. **Alcance del prototipo.** Persistencia en SQLite local; la migración a PostgreSQL (Supabase), el cifrado Fernet del campo de identidad y el despliegue en la nube quedan como mejora posterior. Ya están implementados bcrypt, las pantallas P1a y P1b reales, el control de acceso por rol, la bitácora de auditoría y el guardado de avance.
 5. **Sexo en la tabla de casos.** El modelo usa sexo, y esta versión lo guarda en la tabla `caso` (opción A del cambio CAM-06, pendiente de decidir con el asesor).
 
 ## Pruebas
@@ -75,15 +78,35 @@ Los scripts de `entrenamiento/` reproducen el pipeline (semilla 42). Necesitan l
 
 ## Pantallas
 
-Inicio de sesión (centrado), «¿Olvidó su contraseña?» y cambio de contraseña (ambos simulados, no cambian nada), Inicio (tarjetas Atender, Consultar, Panel), Nuevo caso, Casos guardados y Panel para Bienestar (solo estadísticas de los casos guardados, con filtros por año y sexo, conclusiones y una sección «Cómo se calculó cada cifra»; no muestra nada del modelo ni de su entrenamiento).
+Inicio de sesión (centrado), «¿Olvidó su contraseña?» y cambio obligatorio de contraseña con la temporal emitida por el equipo, Mi perfil, Administración de cuentas, Inicio (tarjetas Atender, Consultar, Panel), Nuevo caso, Casos guardados y Panel para Bienestar (solo estadísticas de los casos guardados, con filtros por año y sexo, conclusiones y una sección «Cómo se calculó cada cifra»; no muestra nada del modelo ni de su entrenamiento).
 
 Las 34 preguntas del BSQ están en `datos/items_bsq.json` (versión en español de uso común); verifique que coincidan con el cuestionario aplicado a los estudiantes y corrija el archivo si difieren.
 
 ## Seguridad de la sesión y demostración
 
-La sesión se cierra a los 15 minutos sin actividad, y 5 intentos fallidos bloquean el ingreso 15 minutos (en este prototipo el bloqueo vale por sesión del navegador). Para mostrar el panel sin casos reales: `python crear_demo.py` crea `casos_demo.db` con 40 casos **simulados** y `bash ejecutar_demo.sh` abre la app con esa base, con un aviso visible de «BASE DE DEMOSTRACIÓN». La base real (`casos.db`) no se toca.
+La sesión se cierra a los 15 minutos sin actividad, y 5 intentos fallidos bloquean esa cuenta 15 minutos (el bloqueo se guarda en la base de datos, no en el navegador). El rol Especialista no ve Administración; si intenta abrirla, se deniega y queda registrado en la bitácora. Para mostrar el panel sin casos reales: `python crear_demo.py` crea `casos_demo.db` con 40 casos **simulados** y `bash ejecutar_demo.sh` abre la app con esa base, con un aviso visible de «BASE DE DEMOSTRACIÓN». La base real (`casos.db`) no se toca.
 
 
 ## Demostración con 40 casos
 
 `bash ejecutar_demo.sh` crea `casos_demo.db` (40 casos simulados) la primera vez. Para probar el historial use los códigos 20260001 (4 atenciones), 20260002 (3) y 20260003 (2). Si ya tenía un `casos_demo.db` anterior, bórrelo para que se genere de nuevo con estos códigos.
+
+
+## Calidad, pruebas e integración continua (Prácticas 8 y 9)
+
+```bash
+pip install -r requirements.txt -r requirements-dev.txt
+ruff check . && ruff format --check .          # estilo, errores, complejidad y seguridad (reglas en pyproject.toml)
+bandit -r aplicacion modelo app.py utils_modelo.py crear_demo.py -q
+python -m pytest --cov --cov-report=term-missing   # casos de prueba por requerimiento (CP-01 a CP-56)
+TCA_REPORTE=docs/pruebas/resultados_pruebas.json python -m pytest -q   # guarda el resultado de cada caso
+```
+
+- `tests/test_requisitos.py` (unitarias e integración) y `tests/test_interfaz.py` (sistema, con la interfaz real) llevan
+  la marca `@pytest.mark.cp("CP-xx", "RFxx", técnica, nivel)` que los une con el requerimiento que verifican.
+- Las pruebas marcadas `xfail(strict=True)` son defectos abiertos frente al diseño (DEF-01 a DEF-06): fallan hoy y el CI
+  sigue en verde; cuando se corrijan, pytest avisa para quitar la marca.
+- `pruebas/carga_e2e.py` (navegadores reales, RNF04), `pruebas/carga_servicio.py` (solo el modelo) y
+  `pruebas/portabilidad.py` (RNF05) necesitan Playwright con Chromium y la aplicación en marcha.
+- `.github/workflows/ci.yml` ejecuta ruff, bandit, pytest con cobertura mínima de 80 % y pip-audit en cada push.
+- Convenciones de código: `docs/CONVENCIONES.md`.

@@ -1,5 +1,5 @@
-# -*- coding: utf-8 -*-
 """Registro del modelo (R6): carga el artefacto solo si su SHA-256 coincide con metadata.json."""
+
 import hashlib
 import json
 import sys

@@ -1,0 +1,13 @@
+{
+ "usuarios": 10,
+ "repeticiones": 10,
+ "solicitudes": 100,
+ "errores": 0,
+ "duracion_total_s": 162.3,
+ "promedio_s": 2.967,
+ "mediana_s": 2.703,
+ "p95_s": 5.19,
+ "p99_s": 6.082,
+ "maximo_s": 6.086,
+ "pct_bajo_3s": 63.0
+}

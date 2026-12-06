@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 01_limpieza.py  -  Limpieza, anonimización y construcción de variables.
 Tesis: Detección temprana de TCA mediante aprendizaje automático (UCSM, 2026).
@@ -22,6 +21,7 @@ SALIDAS
     flujo_casos.csv           tabla de flujo de casos (para el CONSORT-like de la tesis)
     diccionario_variables.csv correspondencia columna original -> variable analítica
 """
+
 import argparse
 import re
 import unicodedata
@@ -35,26 +35,42 @@ import pandas as pd
 # --------------------------------------------------------------------------- #
 CONFIG = dict(
     SEED=42,
-    EXCLUIR_MENORES=True,        # <18 años: sin consentimiento de apoderado en el formulario
+    EXCLUIR_MENORES=True,  # <18 años: sin consentimiento de apoderado en el formulario
     EDAD_VALIDA=(15, 60),
-    PESO_VALIDO=(35.0, 150.0),   # kg
-    TALLA_VALIDA=(1.40, 2.10),   # m
+    PESO_VALIDO=(35.0, 150.0),  # kg
+    TALLA_VALIDA=(1.40, 2.10),  # m
     IMC_VALIDO=(13.0, 50.0),
-    SUENO_VALIDO=(2.0, 14.0),    # horas/noche
-    REDES_VALIDO=(0.0, 16.0),    # horas/día (no más que las horas de vigilia)
-    MAX_FALTANTE_ESCALA=0.20,    # >20 % de ítems vacíos en una escala -> se excluye el caso
-    EAT_CORTE=20,                # Garner et al., 1982
+    SUENO_VALIDO=(2.0, 14.0),  # horas/noche
+    REDES_VALIDO=(0.0, 16.0),  # horas/día (no más que las horas de vigilia)
+    MAX_FALTANTE_ESCALA=0.20,  # >20 % de ítems vacíos en una escala -> se excluye el caso
+    EAT_CORTE=20,  # Garner et al., 1982
 )
 
 N_ESPERADO = (138, 102)
 
 # Posición de columnas en el archivo de Google Forms (se verifica con asserts).
 POS = dict(
-    marca=0, consent=1, edad=2, sexo=3, anio=4, vive=5, trabaja=6, peso=7, talla=8,
-    sueno=9, deporte=10, redes=11,
-    eat_stray=12, eat=list(range(13, 38)), eat_stray2=38, eat26=39, eatb=list(range(40, 45)),
-    bsq_stray=45, bsq=list(range(46, 80)),
-    dass_stray=80, dass=list(range(81, 102)),
+    marca=0,
+    consent=1,
+    edad=2,
+    sexo=3,
+    anio=4,
+    vive=5,
+    trabaja=6,
+    peso=7,
+    talla=8,
+    sueno=9,
+    deporte=10,
+    redes=11,
+    eat_stray=12,
+    eat=list(range(13, 38)),
+    eat_stray2=38,
+    eat26=39,
+    eatb=list(range(40, 45)),
+    bsq_stray=45,
+    bsq=list(range(46, 80)),
+    dass_stray=80,
+    dass=list(range(81, 102)),
 )
 
 DASS_SUBESCALAS = {  # numeración de los 21 ítems (Lovibond & Lovibond, 1995)
@@ -67,8 +83,9 @@ LOG = []
 
 
 def log(paso, fila, variable, original, accion, regla):
-    LOG.append(dict(paso=paso, fila_original=fila, variable=variable,
-                    valor_original=original, accion=accion, regla=regla))
+    LOG.append(
+        dict(paso=paso, fila_original=fila, variable=variable, valor_original=original, accion=accion, regla=regla)
+    )
 
 
 def norm(x):
@@ -96,8 +113,14 @@ EAT_MAP = {"nunca": 0, "casi nunca": 0, "a veces": 0, "a menudo": 1, "muy a menu
 EAT_REV = {"nunca": 3, "casi nunca": 2, "a veces": 1, "a menudo": 0, "muy a menudo": 0, "siempre": 0}
 BSQ_MAP = {"nunca": 1, "raramente": 2, "a veces": 3, "a menudo": 4, "muy a menudo": 5, "siempre": 6}
 DASS_MAP = {"no me aplico": 0, "me aplico un poco": 1, "me aplico bastante": 2, "me aplico mucho": 3}
-FREC_MAP = {"nunca": 0, "una vez al mes o menos": 1, "2-3 veces al mes": 2,
-            "una vez a la semana": 3, "2-6 veces a la semana": 4, "una vez al dia o mas": 5}
+FREC_MAP = {
+    "nunca": 0,
+    "una vez al mes o menos": 1,
+    "2-3 veces al mes": 2,
+    "una vez a la semana": 3,
+    "2-6 veces a la semana": 4,
+    "una vez al dia o mas": 5,
+}
 ANIO_MAP = {"primer ano": 1, "segundo ano": 2, "tercer ano": 3, "cuarto ano": 4, "quinto ano": 5}
 
 
@@ -121,8 +144,9 @@ def main(entrada, salida):
     raw = pd.read_csv(entrada)
     assert raw.shape == N_ESPERADO, f"Estructura inesperada {raw.shape}; revisar el formulario"
     for k in ("eat_stray", "eat_stray2", "bsq_stray", "dass_stray"):
-        assert str(raw.columns[POS[k]]).startswith(("Escala", "Considere")), \
+        assert str(raw.columns[POS[k]]).startswith(("Escala", "Considere")), (
             f"La columna {POS[k]} ya no es el encabezado de escala esperado"
+        )
 
     raw["fila_original"] = np.arange(len(raw)) + 2  # fila en el CSV (1 = encabezado)
     flujo = [("Respuestas recibidas", len(raw))]
@@ -131,8 +155,14 @@ def main(entrada, salida):
     # ---- Paso 1: consentimiento -------------------------------------------
     acepta = df.iloc[:, POS["consent"]].map(norm).str.startswith("acepto", na=False)
     for _, r in df[~acepta].iterrows():
-        log("1_consentimiento", r["fila_original"], "consentimiento", "No acepta", "FILA ELIMINADA",
-            "Sin consentimiento no se usa ningún dato (Ley 29733)")
+        log(
+            "1_consentimiento",
+            r["fila_original"],
+            "consentimiento",
+            "No acepta",
+            "FILA ELIMINADA",
+            "Sin consentimiento no se usa ningún dato (Ley 29733)",
+        )
     df = df[acepta].copy()
     flujo.append(("Aceptaron el consentimiento", len(df)))
 
@@ -144,8 +174,14 @@ def main(entrada, salida):
     lo, hi = CONFIG["EDAD_VALIDA"]
     edad = df.iloc[:, POS["edad"]].map(lambda x: pd.to_numeric(x, errors="coerce"))
     for idx in edad.index[(edad.isna()) | (edad < lo) | (edad > hi)]:
-        log("2_edad", df.at[idx, "fila_original"], "edad", "[REDACTADO: texto/número no es una edad]",
-            "NaN", f"Edad fuera de {lo}-{hi} o no numérica; posible dato personal escrito por error")
+        log(
+            "2_edad",
+            df.at[idx, "fila_original"],
+            "edad",
+            "[REDACTADO: texto/número no es una edad]",
+            "NaN",
+            f"Edad fuera de {lo}-{hi} o no numérica; posible dato personal escrito por error",
+        )
         edad[idx] = np.nan
     d["edad"] = edad
 
@@ -161,11 +197,23 @@ def main(entrada, salida):
     peso = peso_raw.map(a_numero)
     for idx, v in peso_raw.items():
         if pd.notna(v) and not re.fullmatch(r"\d+(\.\d+)?", str(v).strip()) and pd.notna(peso[idx]):
-            log("2_peso", df.at[idx, "fila_original"], "peso", v, f"-> {peso[idx]}",
-                "Se extrae el número y se descartan unidades/texto")
+            log(
+                "2_peso",
+                df.at[idx, "fila_original"],
+                "peso",
+                v,
+                f"-> {peso[idx]}",
+                "Se extrae el número y se descartan unidades/texto",
+            )
     for idx in peso.index[(peso < pmin) | (peso > pmax)]:
-        log("2_peso", df.at[idx, "fila_original"], "peso", peso[idx], "NaN",
-            f"Fuera de {pmin}-{pmax} kg (probable error de digitación)")
+        log(
+            "2_peso",
+            df.at[idx, "fila_original"],
+            "peso",
+            peso[idx],
+            "NaN",
+            f"Fuera de {pmin}-{pmax} kg (probable error de digitación)",
+        )
         peso[idx] = np.nan
     d["peso_kg"] = peso
 
@@ -188,8 +236,14 @@ def main(entrada, salida):
         if regla:
             log("2_talla", df.at[idx, "fila_original"], "talla", talla_raw[idx], f"-> {nuevo:.2f}", regla)
         if not (tmin <= nuevo <= tmax):
-            log("2_talla", df.at[idx, "fila_original"], "talla", talla_raw[idx], "NaN",
-                f"Fuera de {tmin}-{tmax} m tras normalizar")
+            log(
+                "2_talla",
+                df.at[idx, "fila_original"],
+                "talla",
+                talla_raw[idx],
+                "NaN",
+                f"Fuera de {tmin}-{tmax} m tras normalizar",
+            )
             nuevo = np.nan
         talla[idx] = nuevo
     d["talla_m"] = talla
@@ -198,8 +252,7 @@ def main(entrada, salida):
     imc = d["peso_kg"] / d["talla_m"] ** 2
     imin, imax = CONFIG["IMC_VALIDO"]
     for idx in imc.index[(imc < imin) | (imc > imax)]:
-        log("2_imc", df.at[idx, "fila_original"], "imc", round(imc[idx], 1), "NaN",
-            f"IMC fuera de {imin}-{imax}")
+        log("2_imc", df.at[idx, "fila_original"], "imc", round(imc[idx], 1), "NaN", f"IMC fuera de {imin}-{imax}")
         imc[idx] = np.nan
     d["imc"] = imc
 
@@ -207,15 +260,13 @@ def main(entrada, salida):
     smin, smax = CONFIG["SUENO_VALIDO"]
     sueno = pd.to_numeric(df.iloc[:, POS["sueno"]], errors="coerce")
     for idx in sueno.index[(sueno < smin) | (sueno > smax)]:
-        log("2_sueno", df.at[idx, "fila_original"], "horas_sueno", sueno[idx], "NaN",
-            f"Fuera de {smin}-{smax} h/noche")
+        log("2_sueno", df.at[idx, "fila_original"], "horas_sueno", sueno[idx], "NaN", f"Fuera de {smin}-{smax} h/noche")
         sueno[idx] = np.nan
     d["horas_sueno"] = sueno
     rmin, rmax = CONFIG["REDES_VALIDO"]
     redes = pd.to_numeric(df.iloc[:, POS["redes"]], errors="coerce")
     for idx in redes.index[(redes < rmin) | (redes > rmax)]:
-        log("2_redes", df.at[idx, "fila_original"], "horas_redes", redes[idx], "NaN",
-            f"Fuera de {rmin}-{rmax} h/día")
+        log("2_redes", df.at[idx, "fila_original"], "horas_redes", redes[idx], "NaN", f"Fuera de {rmin}-{rmax} h/día")
         redes[idx] = np.nan
     d["horas_redes"] = redes
 
@@ -238,11 +289,23 @@ def main(entrada, salida):
     e = eb.iloc[:, 4].map(norm)
     partB["B_perdida5kg"] = e.map({"si": 1, "no": 0, "nunca": 0})
     for idx in e.index[e.notna() & ~e.isin(["si", "no", "nunca"])]:
-        log("3_eatB", df.at[idx, "fila_original"], "B_perdida5kg", e[idx], "NaN",
-            "Respuesta de frecuencia en pregunta Sí/No: ambigua")
+        log(
+            "3_eatB",
+            df.at[idx, "fila_original"],
+            "B_perdida5kg",
+            e[idx],
+            "NaN",
+            "Respuesta de frecuencia en pregunta Sí/No: ambigua",
+        )
     for idx in e.index[e == "nunca"]:
-        log("3_eatB", df.at[idx, "fila_original"], "B_perdida5kg", "Nunca", "0 (No)",
-            "Pregunta Sí/No contestada con 'Nunca': se interpreta como No")
+        log(
+            "3_eatB",
+            df.at[idx, "fila_original"],
+            "B_perdida5kg",
+            "Nunca",
+            "0 (No)",
+            "Pregunta Sí/No contestada con 'Nunca': se interpreta como No",
+        )
 
     # ---- Paso 4: faltantes por escala ------------------------------------
     n_drop = {}
@@ -250,9 +313,14 @@ def main(entrada, salida):
         pf = bloque.isna().mean(axis=1)
         malos = pf.index[pf > CONFIG["MAX_FALTANTE_ESCALA"]]
         for idx in malos:
-            log("4_faltantes", df.at[idx, "fila_original"], nombre,
-                f"{int(bloque.loc[idx].isna().sum())}/{tot} ítems vacíos", "FILA ELIMINADA",
-                f"> {int(CONFIG['MAX_FALTANTE_ESCALA']*100)} % de ítems vacíos")
+            log(
+                "4_faltantes",
+                df.at[idx, "fila_original"],
+                nombre,
+                f"{int(bloque.loc[idx].isna().sum())}/{tot} ítems vacíos",
+                "FILA ELIMINADA",
+                f"> {int(CONFIG['MAX_FALTANTE_ESCALA'] * 100)} % de ítems vacíos",
+            )
         n_drop[nombre] = set(malos)
     drop_rows = set().union(*n_drop.values())
     keep = ~df.index.isin(drop_rows)
@@ -263,8 +331,14 @@ def main(entrada, salida):
     if CONFIG["EXCLUIR_MENORES"]:
         menor = d["edad"] < 18
         for idx in d.index[menor]:
-            log("5_menores", d.at[idx, "fila_original"], "edad", int(d.at[idx, "edad"]), "FILA ELIMINADA",
-                "Menor de 18 años; el consentimiento del formulario no incluye apoderado")
+            log(
+                "5_menores",
+                d.at[idx, "fila_original"],
+                "edad",
+                int(d.at[idx, "edad"]),
+                "FILA ELIMINADA",
+                "Menor de 18 años; el consentimiento del formulario no incluye apoderado",
+            )
         keep2 = ~menor
         d, eat, bsq, dass, partB = d[keep2], eat[keep2], bsq[keep2], dass[keep2], partB[keep2]
         flujo.append(("Mayores de 18 años (o edad no informada)", len(d)))
@@ -294,11 +368,9 @@ def main(entrada, salida):
     # cualquier frecuencia. La pérdida de >5 kg NO entra: el EAT-26 original usa 20 libras
     # (~9 kg), así que no es equivalente; queda como variable descriptiva.
     d["conducta_riesgo"] = (
-        (f["B_atracon"] >= 3) | (f["B_vomito"] >= 1) | (f["B_laxantes"] >= 1) |
-        (f["B_ejercicio"] >= 3)
+        (f["B_atracon"] >= 3) | (f["B_vomito"] >= 1) | (f["B_laxantes"] >= 1) | (f["B_ejercicio"] >= 3)
     ).astype(float)
-    d.loc[f[["B_atracon", "B_vomito", "B_laxantes", "B_ejercicio"]].isna().all(axis=1),
-          "conducta_riesgo"] = np.nan
+    d.loc[f[["B_atracon", "B_vomito", "B_laxantes", "B_ejercicio"]].isna().all(axis=1), "conducta_riesgo"] = np.nan
 
     # Objetivo
     d["eat_positivo"] = (d["eat26_total"] >= CONFIG["EAT_CORTE"]).astype(int)
@@ -307,23 +379,27 @@ def main(entrada, salida):
         if r["eat26_total"] >= CONFIG["EAT_CORTE"]:
             return "alto"
         return "medio" if r["conducta_riesgo"] == 1 else "bajo"
+
     d["nivel_riesgo"] = d.apply(nivel, axis=1)
 
     # Categorías clínicas descriptivas
-    d["bsq_cat"] = pd.cut(d["bsq_total"], [0, 79, 110, 140, 999],
-                          labels=["sin preocupacion", "leve", "moderada", "marcada"])
-    d["dass_D_cat"] = pd.cut(d["dass_D"], [-1, 9, 13, 20, 27, 99],
-                             labels=["normal", "leve", "moderado", "severo", "extremo"])
-    d["dass_A_cat"] = pd.cut(d["dass_A"], [-1, 7, 9, 14, 19, 99],
-                             labels=["normal", "leve", "moderado", "severo", "extremo"])
-    d["dass_S_cat"] = pd.cut(d["dass_S"], [-1, 14, 18, 25, 33, 99],
-                             labels=["normal", "leve", "moderado", "severo", "extremo"])
+    d["bsq_cat"] = pd.cut(
+        d["bsq_total"], [0, 79, 110, 140, 999], labels=["sin preocupacion", "leve", "moderada", "marcada"]
+    )
+    d["dass_D_cat"] = pd.cut(
+        d["dass_D"], [-1, 9, 13, 20, 27, 99], labels=["normal", "leve", "moderado", "severo", "extremo"]
+    )
+    d["dass_A_cat"] = pd.cut(
+        d["dass_A"], [-1, 7, 9, 14, 19, 99], labels=["normal", "leve", "moderado", "severo", "extremo"]
+    )
+    d["dass_S_cat"] = pd.cut(
+        d["dass_S"], [-1, 14, 18, 25, 33, 99], labels=["normal", "leve", "moderado", "severo", "extremo"]
+    )
 
     # ---- Paso 7: anonimización -------------------------------------------
-    d = d.drop(columns=["peso_kg", "talla_m"], errors="ignore").join(
-        pd.concat([eat, bsq, dass, partB], axis=1))
+    d = d.drop(columns=["peso_kg", "talla_m"], errors="ignore").join(pd.concat([eat, bsq, dass, partB], axis=1))
     d = d.reset_index(drop=True)
-    d.insert(0, "id", [f"P{str(i+1).zfill(3)}" for i in range(len(d))])
+    d.insert(0, "id", [f"P{str(i + 1).zfill(3)}" for i in range(len(d))])
     d = d.drop(columns=["fila_original"])  # sin vínculo con la fila del archivo original
     flujo.append(("Muestra analítica final", len(d)))
 
@@ -336,7 +412,8 @@ def main(entrada, salida):
     for i, c in enumerate(cols_orig):
         dic.append((i, c))
     pd.DataFrame(dic, columns=["posicion_csv", "texto_original"]).to_csv(
-        salida / "diccionario_variables.csv", index=False, encoding="utf-8")
+        salida / "diccionario_variables.csv", index=False, encoding="utf-8"
+    )
 
     print("\n== FLUJO DE CASOS ==")
     for a, b in flujo:

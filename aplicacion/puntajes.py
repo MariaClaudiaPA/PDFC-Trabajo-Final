@@ -1,9 +1,9 @@
-# -*- coding: utf-8 -*-
 """Preproceso y puntajes (servicios S4 y S5 del diseño).
 
 Reglas tomadas de 01_limpieza.py: BSQ-34 = suma de 34 ítems (1 a 6); DASS-21 = suma de 7 ítems
 por subescala (0 a 3) multiplicada por 2; IMC = peso (kg) / talla (m) al cuadrado.
 """
+
 import math
 
 DASS_SUBESCALAS = {  # numeración de los 21 ítems (Lovibond y Lovibond, 1995)
@@ -33,7 +33,7 @@ def imc(peso_kg, talla_m):
     """IMC; None si falta el peso o la talla."""
     if not peso_kg or not talla_m:
         return None
-    return round(peso_kg / (talla_m ** 2), 1)
+    return round(peso_kg / (talla_m**2), 1)
 
 
 def rango_edad(edad):

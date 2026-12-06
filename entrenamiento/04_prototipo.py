@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 04_prototipo.py - Prototipo: aplica el modelo guardado a respuestas anonimizadas y
 entrega, por persona, la probabilidad de cribado EAT-26 positivo, una banda de
@@ -17,6 +16,7 @@ Entrada: CSV con id (opcional) y las columnas de predictores del modelo
 Explicación: regresión logística -> coeficiente x valor estandarizado (equivale a SHAP
 lineal con predictores independientes); árboles -> shap.TreeExplainer; SVM -> Kernel SHAP.
 """
+
 import argparse
 import sys
 from pathlib import Path
@@ -36,11 +36,13 @@ def contribuciones(final, X, feats, fondo=None):
     if "sc" in final.named_steps:
         Xs = final.named_steps["sc"].transform(Xi)
         if hasattr(clf, "coef_"):
-            return clf.coef_[0] * Xs                      # log-odds por variable
+            return clf.coef_[0] * Xs  # log-odds por variable
         import shap
+
         sv = shap.KernelExplainer(lambda z: clf.predict_proba(z)[:, 1], fondo).shap_values(Xs, nsamples=300)
         return np.asarray(sv)
     import shap
+
     sv = shap.TreeExplainer(clf).shap_values(Xi)
     if isinstance(sv, list):
         sv = sv[1]
@@ -51,7 +53,13 @@ def contribuciones(final, X, feats, fondo=None):
 
 def main(a):
     obj = joblib.load(a.modelo)
-    final, feats, t_alto, t_bajo, etq = obj["modelo"], obj["features"], obj["umbral_alto"], obj["umbral_bajo"], obj["etiquetas"]
+    final, feats, t_alto, t_bajo, etq = (
+        obj["modelo"],
+        obj["features"],
+        obj["umbral_alto"],
+        obj["umbral_bajo"],
+        obj["etiquetas"],
+    )
     d = pd.read_csv(a.entrada)
     faltan = [f for f in feats if f not in d.columns]
     if faltan:
@@ -64,8 +72,16 @@ def main(a):
         orden = np.argsort(-np.abs(C[i]))[:3]
         tops = [f"{etq[feats[j]]} ({'sube' if C[i, j] > 0 else 'baja'} el riesgo)" for j in orden]
         banda = "alta" if p[i] >= t_alto else ("baja" if p[i] < t_bajo else "intermedia")
-        filas.append(dict(id=d["id"].iloc[i] if "id" in d else i + 1, probabilidad=round(float(p[i]), 3),
-                          banda=banda, factor_1=tops[0], factor_2=tops[1], factor_3=tops[2]))
+        filas.append(
+            dict(
+                id=d["id"].iloc[i] if "id" in d else i + 1,
+                probabilidad=round(float(p[i]), 3),
+                banda=banda,
+                factor_1=tops[0],
+                factor_2=tops[1],
+                factor_3=tops[2],
+            )
+        )
     r = pd.DataFrame(filas)
     Path(a.salida).parent.mkdir(parents=True, exist_ok=True)
     r.to_csv(a.salida, index=False, encoding="utf-8")
